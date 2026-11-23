@@ -10,9 +10,12 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+## [1.63.2] - 2026-11-23
+
 ### Cambiado
 
 - Imágenes base a Python 3.15 y Node 26.
+- Proxy del socket de Docker en `dhi.io/nginx:1.31.9-alpine3.24`, la imagen hardened de mainline, en lugar de `nginx:1.30.6-alpine`.
 
 ## [1.63.1] - 2026-11-17
 
