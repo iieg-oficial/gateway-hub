@@ -29,6 +29,7 @@ services:
       - ${SIEEJ_DIST_PATH:?}:/usr/share/nginx/html/sieej:ro
       - ${NGINX_CACHE_PATH:?}:/var/cache/nginx-data
       - ./mantenimiento:/etc/nginx/mantenimiento:ro
+      - plugin-qgis-uso:/var/log/nginx/plugin-qgis
     environment:
       APP_DOMAIN: ${APP_DOMAIN:?}
       SSL_CERTIFICATE: ${SSL_CERTIFICATE:?}
@@ -107,6 +108,9 @@ services:
       - iieg-network
       - docker-api
     logging: *logging
+
+volumes:
+  plugin-qgis-uso:
 
 networks:
   iieg-network:

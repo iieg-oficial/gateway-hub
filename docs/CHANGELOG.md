@@ -10,6 +10,11 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+### Agregado
+
+- **Uso del complemento de QGIS.** Las peticiones con `X-Mapalab-Client: qgis-plugin/<versión>` se guardan en un log diario propio (`plugin-qgis-uso`, volumen nombrado), sin IP ni user-agent. `make uso-plugin` resume aperturas del catálogo por día y versión, acciones y capas más descargadas.
+- El log JSON general registra `mapalab_client`.
+
 ## [1.63.2] - 2026-11-23
 
 ### Cambiado

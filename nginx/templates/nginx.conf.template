@@ -37,10 +37,33 @@ http {
             '"request_time":$request_time,'
             '"upstream_response_time":"$upstream_response_time",'
             '"upstream_addr":"$upstream_addr",'
-            '"upstream_cache_status":"$upstream_cache_status"'
+            '"upstream_cache_status":"$upstream_cache_status",'
+            '"mapalab_client":"$http_x_mapalab_client"'
+        '}';
+
+    map $http_x_mapalab_client $es_plugin_qgis {
+        default        0;
+        ~^qgis-plugin/ 1;
+    }
+
+    map $time_iso8601 $dia_log {
+        default                        sin-fecha;
+        "~^(?<fecha>\d{4}-\d{2}-\d{2})" $fecha;
+    }
+
+    log_format plugin_qgis escape=json
+        '{'
+            '"time":"$time_iso8601",'
+            '"client":"$http_x_mapalab_client",'
+            '"method":"$request_method",'
+            '"uri":"$request_uri",'
+            '"status":$status,'
+            '"bytes":$body_bytes_sent'
         '}';
 
     access_log /dev/stdout json_logs;
+    access_log /var/log/nginx/plugin-qgis/$dia_log.log plugin_qgis if=$es_plugin_qgis;
+    open_log_file_cache max=4 inactive=60s valid=60s;
     error_log  /dev/stderr warn;
 
     sendfile    on;
