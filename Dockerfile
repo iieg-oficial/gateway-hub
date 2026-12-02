@@ -10,7 +10,8 @@ COPY nginx/includes/ /etc/nginx/includes/
 COPY nginx/error-pages/ /etc/nginx/error-pages/
 COPY nginx/static/ /usr/share/nginx/html/
 
-RUN mkdir -p /etc/nginx/certs /var/cache/nginx-data/sextante
+RUN mkdir -p /etc/nginx/certs /etc/nginx/html /var/cache/nginx-data/sextante /var/log/nginx/plugin-qgis \
+    && chown nginx:nginx /var/log/nginx/plugin-qgis
 
 EXPOSE 80 443
 
