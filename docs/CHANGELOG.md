@@ -8,6 +8,20 @@ versionado del repo `gateway-hub` es independiente del de Nginx; aqui registramo
 cambios sobre las rutas, certificados, headers de seguridad, rate limits y la
 configuracion de promtail. Bumps por caracteristica registrada en commit.
 
+## [No publicado]
+
+### Agregado
+
+- **Uso del complemento de QGIS.** Las peticiones con `X-Mapalab-Client: qgis-plugin/<versión>` se guardan en un log diario propio (`plugin-qgis-uso`, volumen nombrado), sin IP ni user-agent. `make uso-plugin` resume aperturas del catálogo por día y versión, acciones y capas más descargadas.
+- El log JSON general registra `mapalab_client`.
+
+## [1.63.2] - 2026-11-23
+
+### Cambiado
+
+- Imágenes base a Python 3.15 y Node 26.
+- Proxy del socket de Docker en `dhi.io/nginx:1.31.9-alpine3.24`, la imagen hardened de mainline, en lugar de `nginx:1.30.6-alpine`.
+
 ## [1.63.1] - 2026-11-17
 
 ### Corregido
