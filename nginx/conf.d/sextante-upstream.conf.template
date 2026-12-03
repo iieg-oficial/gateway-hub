@@ -17,6 +17,12 @@ map $arg_request $sextante_no_cache {
     ~*DescribeFeatureType 1;
 }
 
+map $upstream_http_content_type $sextante_respuesta_error {
+    default                                  0;
+    ~*se_xml                                 1;
+    "~*^(application|text)/xml(?!.*subtype)" 1;
+}
+
 # Buckets separados: el plugin de QGIS se identifica con X-Mapalab-Client y cae
 # solo en su zona; el visor y el resto caen solo en sextante_download. Una clave
 # vacia desactiva la zona para esa peticion, asi ninguno le come cuota al otro.
