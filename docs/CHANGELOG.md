@@ -10,10 +10,19 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+## [1.63.3] - 2026-12-03
+
 ### Agregado
 
 - **Uso del complemento de QGIS.** Las peticiones con `X-Mapalab-Client: qgis-plugin/<versión>` se guardan en un log diario propio (`plugin-qgis-uso`, volumen nombrado), sin IP ni user-agent. `make uso-plugin` resume aperturas del catálogo por día y versión, acciones y capas más descargadas.
 - El log JSON general registra `mapalab_client`.
+
+### Corregido
+
+- **El caché de sextante ya no guarda excepciones de GeoServer.** GeoServer responde sus errores de WMS
+  con `200` y `application/vnd.ogc.se_xml`, y nginx los guardaba hasta seis horas (treinta días en GWC)
+  como si fueran teselas. El 2026-12-03 eso dejó el visor sin mapa después de arreglar los datastores,
+  hasta purgar a mano 531 mil archivos. Las respuestas XML que no son GML ya no se cachean.
 
 ## [1.63.2] - 2026-11-23
 

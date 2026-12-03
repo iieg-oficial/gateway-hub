@@ -50,6 +50,7 @@ location ^~ /sextante/ {
         proxy_cache sextante_cache;
         proxy_cache_key "$host$request_uri";
         proxy_cache_valid 200 30d;
+        proxy_no_cache $sextante_respuesta_error;
         proxy_cache_lock on;
         proxy_cache_lock_timeout 30s;
         proxy_cache_use_stale error timeout updating;
@@ -90,7 +91,7 @@ location ^~ /sextante/ {
         proxy_cache_background_update on;
         proxy_ignore_headers "Set-Cookie" "Expires" "Cache-Control";
         proxy_hide_header Set-Cookie;
-        proxy_no_cache $sextante_no_cache;
+        proxy_no_cache $sextante_no_cache $sextante_respuesta_error;
         proxy_cache_bypass $sextante_no_cache;
         add_header X-Cache-Status $upstream_cache_status always;
         include /etc/nginx/includes/security-headers.inc;
@@ -133,7 +134,7 @@ location ^~ /sextante/ {
         proxy_cache_use_stale error timeout updating;
         proxy_ignore_headers "Set-Cookie" "Expires" "Cache-Control";
         proxy_hide_header Set-Cookie;
-        proxy_no_cache $sextante_no_cache;
+        proxy_no_cache $sextante_no_cache $sextante_respuesta_error;
         proxy_cache_bypass $sextante_no_cache;
         add_header X-Cache-Status $upstream_cache_status always;
         include /etc/nginx/includes/security-headers.inc;
