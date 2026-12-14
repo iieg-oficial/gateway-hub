@@ -10,6 +10,12 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+## [1.64.0] - 2026-12-14
+
+### Agregado
+
+- **Pruebas de carga con k6.** `make perf` corre `k6/smoke.js` contra el espejo con `grafana/k6:2.4.0`: 1 VU durante un minuto sobre la portada y la salud de mapalab, el catálogo, un GetMap de WMS, un GetFeature de WFS y sieej. Falla con cualquier error o con p95 > 2 s en alguna ruta. Cada corrida deja `summary.json`, la salida y el commit en `~/IIEG/reportes/k6/<fecha>-espejo-<escenario>/`.
+
 ## [1.63.3] - 2026-12-03
 
 ### Agregado
