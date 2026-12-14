@@ -1,4 +1,4 @@
-.PHONY: perf
+.PHONY: perf perf-base
 
 K6_IMAGE := grafana/k6:2.4.0
 K6_REPORTES := $(HOME)/IIEG/reportes/k6
@@ -45,3 +45,20 @@ perf: ## Prueba k6 contra el espejo (smoke o carga); deja reporte y compara con 
 	fi
 	printf '\n'
 	exit "$$rc"
+
+perf-base: ## Tomar una corrida de carga como linea base (k6/baseline.json), con selector
+	@$(LIB)
+	banner 'PERF BASE' 'linea base de la carga'
+	mapfile -t corridas < <(ls -d "$(K6_REPORTES)"/*-espejo-carga 2>/dev/null | xargs -rn1 basename | sort -r)
+	[ $${#corridas[@]} -gt 0 ] || fail 'Sin corridas: no hay reportes de carga en $(K6_REPORTES)' 'Corre make perf con el escenario carga.'
+	elegida=$$(pick 'Corrida' "$${corridas[@]}")
+	if [ -s k6/baseline.json ]; then
+		row 'Antes' "$$(jq -r .corrida k6/baseline.json)" "$$C_DIM"
+	fi
+	k6/baseline.sh "$(K6_REPORTES)/$$elegida" > /dev/null
+	row 'Ahora' "$$elegida"
+	rule
+	jq -r '.rutas | to_entries[] | "  \(.key)\t\(.value.p95) ms"' k6/baseline.json | column -t
+	rule
+	row 'Siguiente' 'commit de k6/baseline.json' "$$C_YELLOW"
+	printf '\n'

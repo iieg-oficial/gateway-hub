@@ -10,6 +10,13 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+## [1.66.0] - 2026-12-14
+
+### Agregado
+
+- **Umbrales de la carga desde la línea base.** Si existe `k6/baseline.json`, `k6/carga.js` falla cuando el p95 de una ruta pasa de la línea base más 30 % (con al menos 50 ms de holgura) o el error global llega a 1 %. Sin el archivo sigue midiendo sin fallar.
+- **`make perf-base`.** Elige una corrida de carga de `~/IIEG/reportes/k6/` y la escribe como `k6/baseline.json` (`k6/baseline.sh`), con la corrida, el commit, el margen y el p95 por ruta.
+
 ## [1.65.0] - 2026-12-14
 
 ### Agregado
