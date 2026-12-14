@@ -3,29 +3,39 @@
 K6_IMAGE := grafana/k6:2.4.0
 K6_REPORTES := $(HOME)/IIEG/reportes/k6
 K6_BASE_ESPEJO := https://portalito.iieg
+K6_BASE_PRODUCCION := https://iieg.jalisco.gob.mx
 
 ##@ Pruebas de carga
 
-perf: ## Prueba k6 contra el espejo (smoke o carga); deja reporte y compara con la anterior
+perf: ## Prueba k6 (espejo: smoke o carga; produccion: solo smoke); deja reporte y compara con la anterior
 	@$(LIB)
-	banner 'PERF' 'k6 contra el espejo'
-	escenario=$$(pick 'Escenario' 'smoke' 'carga')
+	banner 'PERF' 'k6'
+	destino=$$(pick 'Destino' 'espejo' 'produccion')
+	if [ "$$destino" = 'produccion' ]; then
+		escenario=smoke
+		base_url='$(K6_BASE_PRODUCCION)'
+		tls_inseguro=0
+	else
+		escenario=$$(pick 'Escenario' 'smoke' 'carga')
+		base_url='$(K6_BASE_ESPEJO)'
+		tls_inseguro=1
+	fi
 	hora=$$(date +%-H)
 	dia=$$(date +%u)
 	if [ "$$escenario" = 'carga' ] && [ "$$dia" -le 5 ] && [ "$$hora" -ge 8 ] && [ "$$hora" -lt 19 ]; then
 		confirm 'Horario de trabajo: la carga frena al personal que prueba en el espejo.' 'carga'
 	fi
-	anterior=$$(ls -d "$(K6_REPORTES)"/*-espejo-"$$escenario" 2>/dev/null | tail -1 || true)
-	reporte="$(K6_REPORTES)/$$(date +%F-%H%M)-espejo-$$escenario"
+	anterior=$$(ls -d "$(K6_REPORTES)"/*-"$$destino-$$escenario" 2>/dev/null | tail -1 || true)
+	reporte="$(K6_REPORTES)/$$(date +%F-%H%M)-$$destino-$$escenario"
 	mkdir -p "$$reporte"
 	row 'Escenario' "$$escenario"
-	row 'Destino' '$(K6_BASE_ESPEJO)'
+	row 'Destino' "$$base_url"
 	row 'Reporte' "$$reporte" "$$C_DIM"
 	rule
 	git rev-parse --short HEAD > "$$reporte/commit.txt"
 	rc=0
 	docker run --rm --network=host --user "$$(id -u):$$(id -g)" \
-		-e BASE_URL='$(K6_BASE_ESPEJO)' \
+		-e BASE_URL="$$base_url" -e TLS_INSEGURO="$$tls_inseguro" \
 		-v "$$PWD/k6:/k6:ro" -v "$$reporte:/out" \
 		$(K6_IMAGE) run --summary-export=/out/summary.json "/k6/$$escenario.js" \
 		| tee "$$reporte/salida.txt" || rc=$$?

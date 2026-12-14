@@ -4,7 +4,7 @@ import { check } from 'k6';
 export const BASE_URL = __ENV.BASE_URL || 'https://portalito.iieg';
 
 export const OPCIONES_BASE = {
-    insecureSkipTLSVerify: true,
+    insecureSkipTLSVerify: __ENV.TLS_INSEGURO === '1',
     userAgent: 'Mozilla/5.0 (X11; Linux x86_64) iieg-k6',
 };
 

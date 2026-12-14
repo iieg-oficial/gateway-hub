@@ -10,6 +10,16 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+## [1.67.0] - 2026-12-14
+
+### Agregado
+
+- **Smoke de k6 contra producción.** `make perf` pregunta primero el destino: `espejo` (smoke o carga) o `produccion`, que solo corre el smoke contra `https://iieg.jalisco.gob.mx`. Es la verificación después de `make deploy` en la ventana. Los reportes llevan el destino en el nombre y cada destino se compara solo contra sus propias corridas.
+
+### Cambiado
+
+- k6 solo ignora el certificado con `TLS_INSEGURO=1`, que `make perf` pasa únicamente para el espejo. En producción el certificado se verifica.
+
 ## [1.66.0] - 2026-12-14
 
 ### Agregado
