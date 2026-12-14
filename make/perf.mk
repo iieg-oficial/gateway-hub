@@ -25,6 +25,15 @@ perf: ## Prueba k6 (espejo: smoke o carga; produccion: solo smoke); deja reporte
 	if [ "$$escenario" = 'carga' ] && [ "$$dia" -le 5 ] && [ "$$hora" -ge 8 ] && [ "$$hora" -lt 19 ]; then
 		confirm 'Horario de trabajo: la carga frena al personal que prueba en el espejo.' 'carga'
 	fi
+	if [ "$$escenario" = 'carga' ]; then
+		row 'Previo' 'una pasada por cada ruta' "$$C_DIM"
+		docker run --rm --network=host \
+			-e BASE_URL="$$base_url" -e TLS_INSEGURO="$$tls_inseguro" \
+			-v "$$PWD/k6:/k6:ro" $(K6_IMAGE) run --quiet --vus 1 --iterations 1 /k6/smoke.js \
+			> /dev/null 2>&1 \
+			|| fail "Previo: alguna ruta de $$base_url no responde 200" 'El espejo no esta listo (reinicio, GeoServer en frio): la carga mediria la falla. Revisa con make perf, escenario smoke.'
+		row 'Previo' 'ok'
+	fi
 	anterior=$$(ls -d "$(K6_REPORTES)"/*-"$$destino-$$escenario" 2>/dev/null | tail -1 || true)
 	reporte="$(K6_REPORTES)/$$(date +%F-%H%M)-$$destino-$$escenario"
 	mkdir -p "$$reporte"
