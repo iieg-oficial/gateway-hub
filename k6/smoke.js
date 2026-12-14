@@ -1,9 +1,5 @@
 import { sleep } from 'k6';
-import { OPCIONES_BASE, RUTAS, pedir } from './lib/comun.js';
-
-const umbralesPorRuta = Object.fromEntries(
-    Object.keys(RUTAS).map((nombre) => [`http_req_duration{ruta:${nombre}}`, ['p(95)<2000']]),
-);
+import { OPCIONES_BASE, RUTAS, pedir, umbralesPorRuta } from './lib/comun.js';
 
 export const options = {
     ...OPCIONES_BASE,
@@ -12,7 +8,7 @@ export const options = {
     thresholds: {
         http_req_failed: ['rate==0'],
         checks: ['rate==1'],
-        ...umbralesPorRuta,
+        ...umbralesPorRuta('http_req_duration', ['p(95)<2000']),
     },
 };
 

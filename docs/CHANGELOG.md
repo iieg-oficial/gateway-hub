@@ -10,6 +10,13 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+## [1.65.0] - 2026-12-14
+
+### Agregado
+
+- **Escenario de carga en `make perf`.** `k6/carga.js` sube a 20 VUs en un minuto, sostiene tres y baja en uno; pide portada, catálogo, cuatro teselas WMS al azar sobre Jalisco (zoom 9 a 12, para no medir la caché), WFS, sieej y salud. Por ahora solo mide: no tiene umbrales que fallen. Entre semana de 8 a 19 h pide confirmación, porque frena al personal que prueba en el espejo.
+- **Comparación entre corridas.** `k6/comparar.sh` da la fila para la bitácora y la diferencia de p95 y error por ruta contra otra corrida. `make perf` compara solo contra la anterior del mismo escenario y deja `fila.md` y `comparacion.txt` en el reporte.
+
 ## [1.64.0] - 2026-12-14
 
 ### Agregado
