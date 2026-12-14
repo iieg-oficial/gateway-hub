@@ -10,6 +10,12 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+## [1.68.0] - 2026-12-14
+
+### Agregado
+
+- **Chequeo previo de la carga.** Antes de cargar el espejo, `make perf` hace una pasada de `k6/smoke.js` (una petición por ruta). Si alguna no da 200 o tarda más de 2 s, aborta sin cargar ni dejar reporte. El 2026-12-14 una carga arrancó con el espejo recién reiniciado y GeoServer en frío: midió 54 % de errores que no eran de rendimiento.
+
 ## [1.67.0] - 2026-12-14
 
 ### Agregado
