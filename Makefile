@@ -8,3 +8,4 @@ include make/common.mk
 include make/ecosystem.mk
 include make/mantenimiento.mk
 include make/uso.mk
+include make/perf.mk

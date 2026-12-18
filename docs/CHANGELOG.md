@@ -10,12 +10,48 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
-## [1.63.4] - 2026-12-18
-
 ### Corregido
+
+En `production` salió como 1.63.4 (hotfix #31).
 
 - Imagen base `nginx` 1.30.6-alpine → 1.30.9-alpine: CVEs CRITICAL de nginx y HIGH de libxml2, libxslt y OpenSSL (Trivy).
 - `dhi.io/nginx` 1.31.9 → 1.31.11-alpine3.24: CVE-2026-107494 (OpenSSL, HIGH).
+
+## [1.68.0] - 2026-12-14
+
+### Agregado
+
+- **Chequeo previo de la carga.** Antes de cargar el espejo, `make perf` hace una pasada de `k6/smoke.js` (una petición por ruta). Si alguna no da 200 o tarda más de 2 s, aborta sin cargar ni dejar reporte. El 2026-12-14 una carga arrancó con el espejo recién reiniciado y GeoServer en frío: midió 54 % de errores que no eran de rendimiento.
+
+## [1.67.0] - 2026-12-14
+
+### Agregado
+
+- **Smoke de k6 contra producción.** `make perf` pregunta primero el destino: `espejo` (smoke o carga) o `produccion`, que solo corre el smoke contra `https://iieg.jalisco.gob.mx`. Es la verificación después de `make deploy` en la ventana. Los reportes llevan el destino en el nombre y cada destino se compara solo contra sus propias corridas.
+
+### Cambiado
+
+- k6 solo ignora el certificado con `TLS_INSEGURO=1`, que `make perf` pasa únicamente para el espejo. En producción el certificado se verifica.
+
+## [1.66.0] - 2026-12-14
+
+### Agregado
+
+- **Umbrales de la carga desde la línea base.** Si existe `k6/baseline.json`, `k6/carga.js` falla cuando el p95 de una ruta pasa de la línea base más 30 % (con al menos 50 ms de holgura) o el error global llega a 1 %. Sin el archivo sigue midiendo sin fallar.
+- **`make perf-base`.** Elige una corrida de carga de `~/IIEG/reportes/k6/` y la escribe como `k6/baseline.json` (`k6/baseline.sh`), con la corrida, el commit, el margen y el p95 por ruta.
+
+## [1.65.0] - 2026-12-14
+
+### Agregado
+
+- **Escenario de carga en `make perf`.** `k6/carga.js` sube a 20 VUs en un minuto, sostiene tres y baja en uno; pide portada, catálogo, cuatro teselas WMS al azar sobre Jalisco (zoom 9 a 12, para no medir la caché), WFS, sieej y salud. Por ahora solo mide: no tiene umbrales que fallen. Entre semana de 8 a 19 h pide confirmación, porque frena al personal que prueba en el espejo.
+- **Comparación entre corridas.** `k6/comparar.sh` da la fila para la bitácora y la diferencia de p95 y error por ruta contra otra corrida. `make perf` compara solo contra la anterior del mismo escenario y deja `fila.md` y `comparacion.txt` en el reporte.
+
+## [1.64.0] - 2026-12-14
+
+### Agregado
+
+- **Pruebas de carga con k6.** `make perf` corre `k6/smoke.js` contra el espejo con `grafana/k6:2.4.0`: 1 VU durante un minuto sobre la portada y la salud de mapalab, el catálogo, un GetMap de WMS, un GetFeature de WFS y sieej. Falla con cualquier error o con p95 > 2 s en alguna ruta. Cada corrida deja `summary.json`, la salida y el commit en `~/IIEG/reportes/k6/<fecha>-espejo-<escenario>/`.
 
 ## [1.63.3] - 2026-12-03
 
