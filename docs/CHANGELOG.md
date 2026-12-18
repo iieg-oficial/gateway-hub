@@ -10,6 +10,13 @@ configuracion de promtail. Bumps por caracteristica registrada en commit.
 
 ## [No publicado]
 
+## [1.63.4] - 2026-12-18
+
+### Corregido
+
+- Imagen base `nginx` 1.30.6-alpine → 1.30.9-alpine: CVEs CRITICAL de nginx y HIGH de libxml2, libxslt y OpenSSL (Trivy).
+- `dhi.io/nginx` 1.31.9 → 1.31.11-alpine3.24: CVE-2026-107494 (OpenSSL, HIGH).
+
 ## [1.63.3] - 2026-12-03
 
 ### Agregado
