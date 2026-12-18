@@ -1,4 +1,4 @@
-FROM nginx:1.30.6-alpine
+FROM nginx:1.30.9-alpine
 
 RUN apk upgrade --no-cache \
     && apk add --no-cache gettext \
